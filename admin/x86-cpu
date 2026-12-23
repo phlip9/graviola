@@ -2,7 +2,7 @@
 
 import subprocess, json, os, sys, glob
 
-# excludes 32-bit only parts
+# Intel SDE 10.17.0, excluding 32-bit CPUs and generic future profiles.
 KNOWN_CPUS = [
     ("-p4p", "Pentium4 Prescott"),
     ("-mrm", "Merom"),
@@ -33,37 +33,43 @@ KNOWN_CPUS = [
     ("-spr", "Sapphire Rapids"),
     ("-emr", "Emerald Rapids"),
     ("-gnr", "Granite Rapids"),
-    ("-gnr256", "Granite Rapids (AVX10.1 / 256VL)"),
     ("-dmr", "Diamond Rapids"),
+    ("-cor", "Coral Rapids"),
     ("-srf", "Sierra Forest"),
     ("-arl", "Arrow Lake"),
     ("-lnl", "Lunar Lake"),
     ("-ptl", "Panther Lake"),
+    ("-nvl", "Nova Lake"),
+    ("-rzl", "Razor Lake"),
     ("-cwf", "Clearwater Forest"),
 ]
 
 _, mode = sys.argv
 
-if mode == "sde-scan":
-    output = []
-    env = os.environ.copy()
+intel_profiles = {
+    f"admin/x86-cpus/intel-{i:02d}{flag}.json": (flag, name)
+    for i, (flag, name) in enumerate(KNOWN_CPUS, start=1)
+}
 
-    for i, (flag, name) in enumerate(KNOWN_CPUS):
-        env["CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER"] = "sde {} --".format(flag)
+if mode == "sde-scan":
+    output = {}
+    env = os.environ.copy()
+    env.pop("VALGRIND_BUG_494162", None)
+
+    for path, (flag, name) in intel_profiles.items():
+        env["CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER"] = f"sde64 {flag} --"
         out = subprocess.check_output(
             ["cargo", "run", "--bin", "graviola-cpuid"], env=env, encoding="utf-8"
         )
-        js = json.loads(out)
-        json.dump(
-            dict(name="Intel " + name, source="Intel SDE " + flag, result=js),
-            open("admin/x86-cpus/intel-{:02d}{}.json".format(i + 1, flag), "w"),
+        output[path] = dict(
+            name="Intel " + name, source="Intel SDE " + flag, result=json.loads(out)
         )
-elif mode == "markdown-table":
-    data = []
-    for f in sorted(glob.glob("admin/x86-cpus/*.json")):
-        js = json.load(open(f))
-        data.append(js)
 
+    # Leave existing results intact if SDE rejects a CPU partway through.
+    for path, data in output.items():
+        with open(path, "w") as f:
+            json.dump(data, f)
+elif mode == "markdown-table":
     print("| Name | Supported? | AVX512? | Details |")
     print("| --- | --- | --- | --- |")
 
@@ -90,7 +96,10 @@ elif mode == "markdown-table":
                 r.append(f"~~{n}~~")
         return ", ".join(r)
 
-    for d in data:
+    amd_profiles = sorted(glob.glob("admin/x86-cpus/amd-*.json"))
+    for path in [*amd_profiles, *intel_profiles]:
+        with open(path) as f:
+            d = json.load(f)
         print(
             "| {} | {} | {} | {} |".format(
                 d["name"],

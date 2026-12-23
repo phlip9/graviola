@@ -37,10 +37,12 @@ AVX-512 acceleration for AES-GCM, SHA-3, and MLKEM is optional.
 | Intel Sapphire Rapids | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Emerald Rapids | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Granite Rapids | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
-| Intel Granite Rapids (AVX10.1 / 256VL) | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Diamond Rapids | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
+| Intel Coral Rapids | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Sierra Forest | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Arrow Lake | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Lunar Lake | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Panther Lake | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
+| Intel Nova Lake | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
+| Intel Razor Lake | :large_blue_circle: | :large_blue_circle: | adx, aes, avx, avx2, avx512bw, avx512f, avx512vbmi, avx512vbmi2, avx512vl, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
 | Intel Clearwater Forest | :large_blue_circle: | :white_circle: | adx, aes, avx, avx2, ~~avx512bw~~, ~~avx512f~~, ~~avx512vbmi~~, ~~avx512vbmi2~~, ~~avx512vl~~, bmi1, bmi2, pclmulqdq, sha, ssse3, vaes, vpclmulqdq |
