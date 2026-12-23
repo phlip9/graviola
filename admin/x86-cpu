@@ -64,11 +64,22 @@ elif mode == "markdown-table":
         js = json.load(open(f))
         data.append(js)
 
-    print("| Name | Supported? | AVX512-AES-GCM? | Details |")
+    print("| Name | Supported? | AVX512? | Details |")
     print("| --- | --- | --- | --- |")
 
     def tick(b):
         return ":large_blue_circle:" if b else ":white_circle:"
+
+    def avx512(result):
+        support = {
+            "AES-GCM": result["supports_avx512_aes_gcm"],
+            "SHA-3": result["supports_avx512_sha3"],
+            "MLKEM": result["supports_avx512_mlkem"],
+        }
+        enabled = [name for name, supported in support.items() if supported]
+        if enabled and len(enabled) < len(support):
+            return f"{tick(True)} ({', '.join(enabled)} only)"
+        return tick(enabled)
 
     def detail(x):
         r = []
@@ -84,7 +95,7 @@ elif mode == "markdown-table":
             "| {} | {} | {} | {} |".format(
                 d["name"],
                 tick(d["result"]["compatible"]),
-                tick(d["result"]["supports_avx512_aes_gcm"]),
+                avx512(d["result"]),
                 detail(d["result"]["cpuid"]),
             )
         )
