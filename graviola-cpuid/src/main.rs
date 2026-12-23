@@ -20,18 +20,24 @@ fn main() {
     let avx512f = is_x86_feature_detected!("avx512f");
     let avx512bw = is_x86_feature_detected!("avx512bw");
     let avx512vl = is_x86_feature_detected!("avx512vl");
+    let avx512vbmi = is_x86_feature_detected!("avx512vbmi");
+    let avx512vbmi2 = is_x86_feature_detected!("avx512vbmi2");
     let vaes = is_x86_feature_detected!("vaes");
     let vpclmulqdq = is_x86_feature_detected!("vpclmulqdq");
 
     let compatible = is_cpu_supported();
     let avx512_aes_gcm = avx512f && avx512bw && avx512vl && vaes && vpclmulqdq;
+    let avx512_sha3 = avx512f && avx512vl;
+    let avx512_mlkem = avx512f && avx512bw && avx512vbmi && avx512vbmi2;
 
     println!(
         "{{ \"cpuid\": {{ \"aes\": {}, \"pclmulqdq\": {}, \"bmi1\": {},\
          \"bmi2\": {}, \"adx\": {}, \"avx\": {}, \"avx2\": {},\
          \"ssse3\": {}, \"sha\": {}, \"avx512f\": {}, \"avx512bw\": {}, \"avx512vl\": {},\
+         \"avx512vbmi\": {}, \"avx512vbmi2\": {},\
          \"vaes\": {}, \"vpclmulqdq\": {} }},\
-         \"compatible\": {}, \"supports_avx512_aes_gcm\": {} }}",
+         \"compatible\": {}, \"supports_avx512_aes_gcm\": {},\
+         \"supports_avx512_sha3\": {}, \"supports_avx512_mlkem\": {} }}",
         aes as u8,
         pclmulqdq as u8,
         bmi1 as u8,
@@ -44,10 +50,14 @@ fn main() {
         avx512f as u8,
         avx512bw as u8,
         avx512vl as u8,
+        avx512vbmi as u8,
+        avx512vbmi2 as u8,
         vaes as u8,
         vpclmulqdq as u8,
         compatible as u8,
         avx512_aes_gcm as u8,
+        avx512_sha3 as u8,
+        avx512_mlkem as u8,
     );
 }
 
